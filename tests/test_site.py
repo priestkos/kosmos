@@ -47,6 +47,20 @@ class SiteTest(unittest.TestCase):
         self.assertTrue(shapes)
         self.assertLessEqual(shapes, keys)
 
+    def test_404_page_loads_game_from_external_script(self):
+        html = (ROOT / '404.html').read_text(encoding='utf-8')
+        self.assertRegex(html, r'<script\s+src="/assets/404\.js"\s*>\s*</script>')
+        self.assertFalse(re.search(r'<script>(?!\s*src)', html), 'unexpected inline <script> block')
+        for m in re.finditer(r'<(?:script|link|img)\s[^>]*\b(?:src|href)="([^"]+)"', html, re.I):
+            ref = m.group(1)
+            if ref.startswith(('/', '#', 'mailto:', 'tel:')):
+                continue
+            if ref.startswith(('http://', 'https://', 'data:')):
+                continue
+            self.fail(f'404.html must not use relative asset refs (found {ref!r})')
+        game = (ROOT / 'assets/404.js').read_text(encoding='utf-8')
+        self.assertIn('requestAnimationFrame(frame)', game)
+
     def test_nav_targets_exist(self):
         tags = page().tags
         ids = {a['id'] for _, a, _ in tags if 'id' in a}

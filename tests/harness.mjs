@@ -1,4 +1,4 @@
-// Loads assets/main.js or the 404 inline script in a vm with a permissive DOM stub.
+// Loads assets/main.js or assets/404.js in a vm with a permissive DOM stub.
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -61,6 +61,6 @@ export function loadMain(opts = {}) {
 
 export function load404(opts = {}) {
   const e = env(opts);
-  vm.runInNewContext(read("404.html").match(/<script>([\s\S]*?)<\/script>/)[1], e.ctx);
+  vm.runInNewContext(read("assets/404.js"), e.ctx);
   return e;
 }
