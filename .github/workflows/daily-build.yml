@@ -5,14 +5,15 @@ on:
     - cron: "17 6 * * *"   # every day at 06:17 UTC (about 11:47 IST)
   workflow_dispatch:         # lets you run it by hand from the Actions tab
 
-permissions:
-  contents: write            # needed to push a commit when a build step changes files
+permissions: {}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write # needed to push a commit when a build step changes files
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       # Add your real build step here if the site ever needs one
       # (e.g. npm ci && npm run build). The site is static right now, so
