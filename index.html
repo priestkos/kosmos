@@ -30,6 +30,7 @@
 :root{
   --bg:#050304; --fg:#f1e9e4; --dim:rgba(241,233,228,.52); --faint:rgba(241,233,228,.22);
   --line:rgba(241,233,228,.16); --red:#ff2a3d; --red-d:#8f0f1c;
+  --nav-line:rgba(241,233,228,.5);
   --f:'Atkinson Hyperlegible',system-ui,sans-serif;
   --inset:clamp(8px,.6vw,12px); --edge:clamp(18px,1.6vw,30px);
 }
@@ -100,8 +101,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .car-track img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92);transition:filter .3s}
 .car-track button:hover img,.car-track button:focus-visible img{filter:none}
 .car-track button:focus-visible{outline:1px solid var(--fg);outline-offset:-3px}
-.car-nav{width:38px;height:38px;flex:none;border:1px dashed var(--faint);font-size:14px;background:rgba(5,3,4,.35);transition:background .25s,color .25s}
-.car-nav:hover,.car-nav:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.car-nav{width:38px;height:38px;flex:none;border:1px dashed var(--nav-line);color:var(--fg);font-size:15px;background:rgba(5,3,4,.55);transition:background .25s,color .25s,border-color .25s}
+.car-nav:hover,.car-nav:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
 .car-count{position:absolute;right:8px;bottom:7px;font-size:10.5px;letter-spacing:.18em;font-variant-numeric:tabular-nums;background:rgba(5,3,4,.6);padding:3px 6px 2px}
 
 /* bottom bar */
@@ -134,8 +135,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;padding:calc(var(--inset) + var(--edge))}
 .lb.open{opacity:1;visibility:visible}
 .lb img{grid-column:2;max-width:100%;max-height:calc(100dvh - 2*(var(--inset) + var(--edge)) - 20px);margin:auto;display:block;border:1px solid var(--line)}
-.lb .nav{width:48px;height:48px;border:1px dashed var(--faint);font-size:18px}
-.lb .nav:hover,.lb .nav:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.lb .nav{width:48px;height:48px;border:1px dashed var(--nav-line);color:var(--fg);font-size:18px;background:rgba(5,3,4,.55);transition:background .25s,color .25s,border-color .25s}
+.lb .nav:hover,.lb .nav:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
 .lb .x{position:absolute;top:calc(var(--inset) + var(--edge));right:calc(var(--inset) + var(--edge));width:44px;height:44px;border:1px dashed var(--faint);font-size:16px}
 .lb .x:hover,.lb .x:focus-visible{background:var(--fg);color:var(--bg);outline:none}
 
@@ -151,6 +152,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .lb{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px}
   .lb img{grid-column:1 / -1;grid-row:1}
   .lb .nav{grid-row:2;justify-self:center}
+}
+@media (max-width:640px){
+  .lb{grid-template-rows:auto auto;align-content:center;gap:14px}
+  /* leaves an arrow-row-sized band above too, so the photo clears the close button */
+  .lb img{max-height:calc(100dvh - 2*(var(--inset) + var(--edge)) - 2*(48px + 14px))}
 }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 </style>
