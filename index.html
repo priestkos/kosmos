@@ -37,7 +37,6 @@
 html,body{height:100%;background:var(--bg);color:var(--fg);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-.lbl{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 .dim{color:var(--dim)} .faint{color:var(--faint)}
 
 /* ---------- 3D room ---------- */
@@ -64,16 +63,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr auto;transition:opacity .9s .2s}
 .age-locked .hud{opacity:0;pointer-events:none}
 .top-l{display:flex;gap:clamp(40px,5.5vw,110px)}
-.col .lbl{margin-bottom:12px}
 .brand b{display:block;font-size:13px;letter-spacing:.16em;font-weight:700}
 .brand span{display:block;font-size:13px;letter-spacing:.16em;margin-top:4px}
 .jp,.brand .jp{font-family:'Noto Serif JP',serif}
-.index{list-style:none;display:flex;flex-direction:column;gap:5px}
-.index button{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px;transition:color .25s}
-.index button::before{content:"";width:6px;height:6px;background:var(--red);transform:scale(0);transition:transform .3s}
-.index button:hover,.index button:focus-visible{color:var(--fg);outline:none}
-.index button[aria-current="true"]{color:var(--fg)}
-.index button[aria-current="true"]::before{transform:scale(1)}
 .top-r{grid-column:3;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,48px)}
 .dd{position:relative;z-index:6}
 .boxbtn{display:flex;align-items:center;gap:14px;min-width:230px;justify-content:space-between;border:2px solid var(--red);box-shadow:0 0 18px rgba(255,42,61,.25);background:rgba(5,3,4,.45);backdrop-filter:blur(4px);padding:15px 20px 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
@@ -203,11 +195,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <div class="top-l">
     <div class="col">
       <div class="brand"><b>K'OS MOS</b><span class="dim jp">紅蓮の妖狐</span></div>
-    </div>
-    <div class="col">
-      <ul class="index" id="index">
-        <li><button data-go="0">Profile</button></li>
-      </ul>
     </div>
   </div>
 
@@ -469,9 +456,9 @@ const Room=(function(){
 /* =====================================================================
    SECTIONS
    ===================================================================== */
-let sec=-1;
-const N=1, HASH=['profile'];
-const panes=$$('.pane');
+const pane=$('.pane');
+// one page, no hash routes: drop any stale #fragment from old links
+if(location.hash){try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}}
 const GLYPHS='紅蓮妖狐月夜影炎魂狐火艶縛鎖紐鞭主従契約夢幻闇桜刃血蜜';
 function scramble(el){
   // kanji resolve into English, left to right
@@ -481,15 +468,10 @@ function scramble(el){
     el.innerHTML=final.split('').map((c,i)=>c===' '||c==="'"||i<f*final.length/total?esc(c):'<span data-k>'+GLYPHS[Math.random()*GLYPHS.length|0]+'</span>').join('');
     if(f>=total){clearInterval(el._t);el.textContent=final;}},40);
 }
-function go(i,focus){
-  i=(i+N)%N; if(i===sec)return; sec=i;
-  panes.forEach(p=>p.classList.toggle('on',+p.dataset.pane===i));
-  $$('[data-go]').forEach(b=>{if(b.closest('#index'))b.setAttribute('aria-current',+b.dataset.go===i);});
-  const h=panes[i].querySelector('[data-scramble]'); if(h)scramble(h);
-  if(focus){const f=panes[i].querySelector('button,a');f&&f.focus({preventScroll:true});}
-  try{history.replaceState(null,'','#'+HASH[i]);}catch(e){}
+function show(){
+  if(pane.classList.contains('on'))return; pane.classList.add('on');
+  const t=pane.querySelector('[data-scramble]'); if(t)scramble(t);
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);}});
 /* links dropdown */
 (()=>{const dd=$('#dd'),b=$('#dd-btn');
   const set=o=>{dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o);};
@@ -534,7 +516,7 @@ function enter(){
   done=true; try{localStorage.setItem('kosmos-age-ok','1');}catch(e){}
   gate.classList.add('leaving'); root.classList.replace('age-locked','age-ok');
   Room.setExposure(1); setTimeout(()=>{gate.style.display='none';},950);
-  sec=-1; go(0);
+  show();
 }
 function tick(now){
   if(done)return; const dt=gl0?now-gl0:0; gl0=now;
@@ -554,7 +536,7 @@ if(root.classList.contains('age-locked')){
   btn.focus();
 }else{
   Room.setExposure(1);
-  go(0);
+  show();
 }
 </script>
 </body>

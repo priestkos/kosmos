@@ -54,19 +54,18 @@ class SiteTest(unittest.TestCase):
 
     def test_cut_content_stays_cut(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        for gone in ('TRAITS', 'trait-tabs', 'id="xy"', 'FFXIV', '>Elsewhere<', '>Archive<', 'data-go="2"'):
+        for gone in ('TRAITS', 'trait-tabs', 'id="xy"', 'FFXIV', '>Elsewhere<', '>Archive<'):
             self.assertNotIn(gone, html)
         self.assertEqual(len(re.findall(r'class="pane"', html)), 1)
         self.assertNotIn('class="linkgrid"', html)
         self.assertEqual(html.count('class="dd-menu"'), 1)
         self.assertIn('id="car-track"', html)
 
-    def test_archived_v1_assets_resolve(self):
-        p = ROOT / 'redesign/v1-panels/index.html'
-        html = p.read_text(encoding='utf-8')
-        self.assertIn('noindex', html)
-        for ref in re.findall(r"\.\./\.\./assets/[\w./-]*", html):
-            self.assertTrue((p.parent / ref).resolve().exists(), ref)
+    def test_single_page_no_routes(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertFalse((ROOT / 'redesign').exists())
+        for gone in ('data-go', 'id="index"', "'#'+HASH", '>Profile<'):
+            self.assertNotIn(gone, html)
 
     def test_404_page_loads_game_from_external_script(self):
         html = (ROOT / '404.html').read_text(encoding='utf-8')
