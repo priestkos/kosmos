@@ -75,8 +75,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .index button[aria-current="true"]{color:var(--fg)}
 .index button[aria-current="true"]::before{transform:scale(1)}
 .top-r{grid-column:3;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,48px)}
-.boxbtn{border:1px dashed var(--faint);padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
-.boxbtn:hover,.boxbtn:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
+.dd{position:relative;z-index:6}
+.boxbtn{display:flex;align-items:center;gap:14px;min-width:230px;justify-content:space-between;border:1px dashed var(--faint);background:rgba(5,3,4,.45);backdrop-filter:blur(4px);padding:15px 20px 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.boxbtn:hover,.boxbtn:focus-visible,.boxbtn[aria-expanded="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
+.boxbtn .chev{display:inline-block;transition:transform .3s}
+.boxbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.dd-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:100%;list-style:none;margin:0;padding:0;border:1px solid var(--faint);background:rgba(5,3,4,.88);backdrop-filter:blur(8px);
+  opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+.dd.open .dd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,visibility 0s}
+.dd-menu a{display:flex;justify-content:space-between;gap:24px;padding:15px 20px;font-weight:700;font-size:15px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.06);transition:background .2s,color .2s}
+.dd-menu li:first-child a{border-top:0}
+.dd-menu a:hover,.dd-menu a:focus-visible{background:var(--fg);color:var(--bg);outline:none}
 
 .ticks{position:absolute;left:var(--edge);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px}
 .ticks button{width:2px;height:30px;background:var(--faint);transition:background .3s,height .3s}
@@ -225,7 +234,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   </div>
 
   <div class="top-r">
-    <button class="boxbtn" data-go="1">Links →</button>
+    <div class="dd" id="dd">
+      <button type="button" class="boxbtn" id="dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">Links <span class="chev" aria-hidden="true">▾</span></button>
+      <ul class="dd-menu" id="dd-menu">
+        <li><a href="https://thesuccubusden.carrd.co/#kos" target="_blank" rel="noopener noreferrer"><span>The Succubus Den</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://www.f-list.net/c/kos%20mos" target="_blank" rel="noopener noreferrer"><span>F-List</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://bdsmtest.org/r/VR2ZaaVQ" target="_blank" rel="noopener noreferrer"><span>BDSM Alignment</span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
   </div>
 
   <nav class="ticks" id="ticks" aria-label="Sections">
@@ -516,6 +532,17 @@ addEventListener('wheel',e=>{
   if(document.documentElement.classList.contains('age-locked')||$('#lb').classList.contains('open'))return;
   const now=Date.now(); if(now<lock||Math.abs(e.deltaY)<8)return; lock=now+900; go(sec+(e.deltaY>0?1:-1));
 },{passive:true});
+/* links dropdown */
+(()=>{const dd=$('#dd'),b=$('#dd-btn');
+  const set=o=>{dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o);};
+  b.addEventListener('click',e=>{e.stopPropagation();const o=!dd.classList.contains('open');set(o);if(o)dd.querySelector('a').focus({preventScroll:true});});
+  document.addEventListener('click',e=>{if(!dd.contains(e.target))set(false);});
+  dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))set(false);});
+  addEventListener('keydown',e=>{if(!dd.classList.contains('open'))return;
+    if(e.key==='Escape'){set(false);b.focus();return;}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();const a=[...dd.querySelectorAll('a')],k=a.indexOf(document.activeElement);
+      a[(k+(e.key==='ArrowDown'?1:-1)+a.length)%a.length].focus({preventScroll:true});}});
+})();
 let ty=null;
 addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
 addEventListener('touchend',e=>{if(ty==null)return;const dy=ty-e.changedTouches[0].clientY;ty=null;
