@@ -56,7 +56,9 @@ class SiteTest(unittest.TestCase):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         for gone in ('TRAITS', 'trait-tabs', 'id="xy"', 'FFXIV', '>Elsewhere<', '>Archive<', 'data-go="2"'):
             self.assertNotIn(gone, html)
-        self.assertEqual(len(re.findall(r'class="pane"', html)), 2)
+        self.assertEqual(len(re.findall(r'class="pane"', html)), 1)
+        self.assertNotIn('class="linkgrid"', html)
+        self.assertEqual(html.count('class="dd-menu"'), 1)
         self.assertIn('id="car-track"', html)
 
     def test_archived_v1_assets_resolve(self):

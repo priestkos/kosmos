@@ -99,10 +99,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .tag.red{border-color:var(--red);color:var(--red)}
 .title{font-size:clamp(54px,6.2vw,118px);font-weight:400;line-height:.86;letter-spacing:-.035em;text-transform:uppercase;margin-top:16px;
   text-shadow:0 0 40px rgba(0,0,0,.6)}
-.title.sm{font-size:clamp(38px,3.9vw,74px)}
 .sub{margin-top:14px;font-size:clamp(15px,1.15vw,19px);line-height:1.45;max-width:40ch;color:var(--fg);text-shadow:0 1px 12px rgba(0,0,0,.9)}
-.go{margin-top:18px;display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-.go:hover,.go:focus-visible{color:var(--red);outline:none}
 .pane{display:none}
 .pane.on{display:block;animation:paneIn .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes paneIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
@@ -121,13 +118,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .car-nav{width:34px;height:34px;flex:none;border:1px dashed var(--faint);font-size:14px;background:rgba(5,3,4,.35);transition:background .25s,color .25s}
 .car-nav:hover,.car-nav:focus-visible{background:var(--fg);color:var(--bg);outline:none}
 .car-count{position:absolute;right:8px;bottom:7px;font-size:10.5px;letter-spacing:.18em;font-variant-numeric:tabular-nums;background:rgba(5,3,4,.6);padding:3px 6px 2px}
-
-/* links */
-.linkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:20px}
-.linkgrid a{border:1px solid var(--faint);background:rgba(5,3,4,.45);backdrop-filter:blur(4px);padding:14px 14px 13px;min-height:108px;
-  display:flex;flex-direction:column;justify-content:space-between;font-weight:700;font-size:15px;line-height:1.15;transition:background .25s,color .25s,border-color .25s}
-.linkgrid a span[aria-hidden]{align-self:flex-end}
-.linkgrid a:hover,.linkgrid a:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
 
 /* bottom bar */
 .bot-l{grid-row:3;align-self:end}
@@ -179,12 +169,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .bot-l{display:none}
   .bot-r{grid-row:4;grid-column:1 / -1;justify-content:space-between}
   .title{font-size:clamp(48px,15vw,84px)}
-  .title.sm{font-size:clamp(34px,10vw,56px)}
   .carousel{max-width:260px}
   .shade{background:linear-gradient(180deg,rgba(5,3,4,.55),transparent 25%,transparent 35%,rgba(5,3,4,.92) 75%)}
-  .linkgrid{grid-template-columns:1fr}
-  .linkgrid a{min-height:0;flex-direction:row-reverse;align-items:center}
-  .linkgrid a span[aria-hidden]{align-self:center}
   .lb{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px}
   .lb img{grid-column:1 / -1;grid-row:1}
   .lb .nav{grid-row:2;justify-self:center}
@@ -228,7 +214,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <div class="col">
       <ul class="index" id="index">
         <li><button data-go="0">Profile</button></li>
-        <li><button data-go="1">Links</button></li>
       </ul>
     </div>
   </div>
@@ -246,7 +231,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <nav class="ticks" id="ticks" aria-label="Sections">
     <button data-go="0" aria-label="Profile"></button>
-    <button data-go="1" aria-label="Links"></button>
   </nav>
 
   <main class="card" id="card" aria-live="polite">
@@ -260,16 +244,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <button type="button" class="car-nav" id="car-prev" aria-label="Previous portrait">←</button>
         <div class="car-view"><div class="car-track" id="car-track"></div><span class="car-count" id="car-count" aria-live="polite"></span></div>
         <button type="button" class="car-nav" id="car-next" aria-label="Next portrait">→</button>
-      </div>
-      <button class="go" data-go="1">→ Links</button>
-    </section>
-    <!-- 1 LINKS -->
-    <section class="pane" data-pane="1" aria-labelledby="p1">
-      <h2 class="title sm" id="p1" data-scramble>Links</h2>
-      <div class="linkgrid">
-        <a href="https://thesuccubusden.carrd.co/#kos" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>The Succubus Den</span></a>
-        <a href="https://www.f-list.net/c/kos%20mos" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>F-List</span></a>
-        <a href="https://bdsmtest.org/r/VR2ZaaVQ" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>BDSM Alignment</span></a>
       </div>
     </section>
   </main>
@@ -508,7 +482,7 @@ const Room=(function(){
    SECTIONS
    ===================================================================== */
 let sec=-1, lock=0;
-const N=2, HASH=['profile','links'];
+const N=1, HASH=['profile'];
 const panes=$$('.pane');
 const GLYPHS='紅蓮妖狐月夜影炎魂狐火艶縛鎖紐鞭主従契約夢幻闇桜刃血蜜';
 function scramble(el){
@@ -527,7 +501,7 @@ function go(i,focus){
   if(focus){const f=panes[i].querySelector('button,a');f&&f.focus({preventScroll:true});}
   try{history.replaceState(null,'','#'+HASH[i]);}catch(e){}
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go,b.classList.contains('go'));}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);}});
 addEventListener('wheel',e=>{
   if(document.documentElement.classList.contains('age-locked')||$('#lb').classList.contains('open'))return;
   const now=Date.now(); if(now<lock||Math.abs(e.deltaY)<8)return; lock=now+900; go(sec+(e.deltaY>0?1:-1));
@@ -585,7 +559,7 @@ function enter(){
   done=true; try{localStorage.setItem('kosmos-age-ok','1');}catch(e){}
   gate.classList.add('leaving'); root.classList.replace('age-locked','age-ok');
   Room.setExposure(1); setTimeout(()=>{gate.style.display='none';},950);
-  const start=location.hash==='#links'?1:0; sec=-1; go(start);
+  sec=-1; go(0);
 }
 function tick(now){
   if(done)return; const dt=gl0?now-gl0:0; gl0=now;
@@ -605,7 +579,7 @@ if(root.classList.contains('age-locked')){
   btn.focus();
 }else{
   Room.setExposure(1);
-  const start=location.hash==='#links'?1:0; go(start);
+  go(0);
 }
 </script>
 </body>
