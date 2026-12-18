@@ -76,21 +76,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .index button[aria-current="true"]::before{transform:scale(1)}
 .top-r{grid-column:3;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,48px)}
 .dd{position:relative;z-index:6}
-.boxbtn{display:flex;align-items:center;gap:14px;min-width:230px;justify-content:space-between;border:1px dashed var(--faint);background:rgba(5,3,4,.45);backdrop-filter:blur(4px);padding:15px 20px 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
-.boxbtn:hover,.boxbtn:focus-visible,.boxbtn[aria-expanded="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
+.boxbtn{display:flex;align-items:center;gap:14px;min-width:230px;justify-content:space-between;border:2px solid var(--red);box-shadow:0 0 18px rgba(255,42,61,.25);background:rgba(5,3,4,.45);backdrop-filter:blur(4px);padding:15px 20px 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
+.boxbtn:hover,.boxbtn:focus-visible,.boxbtn[aria-expanded="true"]{background:var(--red);color:var(--fg);border-color:var(--red);outline:none}
 .boxbtn .chev{display:inline-block;transition:transform .3s}
 .boxbtn[aria-expanded="true"] .chev{transform:rotate(180deg)}
-.dd-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:100%;list-style:none;margin:0;padding:0;border:1px solid var(--faint);background:rgba(5,3,4,.88);backdrop-filter:blur(8px);
+.dd-menu{position:absolute;right:0;top:calc(100% + 6px);min-width:100%;list-style:none;margin:0;padding:0;border:1px solid var(--red);background:rgba(5,3,4,.88);backdrop-filter:blur(8px);
   opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s,transform .25s,visibility .25s}
 .dd.open .dd-menu{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,visibility 0s}
 .dd-menu a{display:flex;justify-content:space-between;gap:24px;padding:15px 20px;font-weight:700;font-size:15px;white-space:nowrap;border-top:1px solid rgba(255,255,255,.06);transition:background .2s,color .2s}
 .dd-menu li:first-child a{border-top:0}
 .dd-menu a:hover,.dd-menu a:focus-visible{background:var(--fg);color:var(--bg);outline:none}
 
-.ticks{position:absolute;left:var(--edge);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:5px}
-.ticks button{width:2px;height:30px;background:var(--faint);transition:background .3s,height .3s}
-.ticks button[aria-current="true"]{background:var(--fg);height:40px}
-.ticks button:focus-visible{outline:1px solid var(--fg);outline-offset:4px}
 
 /* ---------- card ---------- */
 .card{grid-column:1 / span 2;grid-row:2;align-self:center;justify-self:start;width:min(520px,36vw);position:relative;margin-left:clamp(40px,6vw,130px)}
@@ -108,19 +104,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .title [data-k]{font-family:'Noto Serif JP',serif;letter-spacing:0}
 
 /* portraits carousel (inside the profile) */
-.carousel{margin-top:20px;display:flex;align-items:center;gap:8px;max-width:330px}
+.carousel{margin-top:20px;display:flex;align-items:center;gap:8px;max-width:400px}
 .car-view{position:relative;flex:1;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);background:rgba(5,3,4,.45)}
 .car-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
 .car-track button{flex:0 0 100%;height:100%}
 .car-track img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92);transition:filter .3s}
 .car-track button:hover img,.car-track button:focus-visible img{filter:none}
 .car-track button:focus-visible{outline:1px solid var(--fg);outline-offset:-3px}
-.car-nav{width:34px;height:34px;flex:none;border:1px dashed var(--faint);font-size:14px;background:rgba(5,3,4,.35);transition:background .25s,color .25s}
+.car-nav{width:38px;height:38px;flex:none;border:1px dashed var(--faint);font-size:14px;background:rgba(5,3,4,.35);transition:background .25s,color .25s}
 .car-nav:hover,.car-nav:focus-visible{background:var(--fg);color:var(--bg);outline:none}
 .car-count{position:absolute;right:8px;bottom:7px;font-size:10.5px;letter-spacing:.18em;font-variant-numeric:tabular-nums;background:rgba(5,3,4,.6);padding:3px 6px 2px}
 
 /* bottom bar */
-.bot-l{grid-row:3;align-self:end}
 .bot-r{grid-row:3;grid-column:3;align-self:end;display:flex;gap:clamp(20px,3vw,60px);justify-content:flex-end;align-items:flex-end}
 .mono{font-size:11px;letter-spacing:.18em;font-variant-numeric:tabular-nums;text-transform:uppercase}
 
@@ -165,11 +160,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .top-r{grid-column:2}
   .top-l{gap:28px}
   .card{grid-column:1 / -1;grid-row:3;justify-self:stretch;align-self:end;width:auto;margin:0 0 18px;max-height:62dvh;overflow:auto}
-  .ticks{display:none}
-  .bot-l{display:none}
-  .bot-r{grid-row:4;grid-column:1 / -1;justify-content:space-between}
+    .bot-r{grid-row:4;grid-column:1 / -1;justify-content:space-between}
   .title{font-size:clamp(48px,15vw,84px)}
-  .carousel{max-width:260px}
+  .carousel{max-width:300px}
   .shade{background:linear-gradient(180deg,rgba(5,3,4,.55),transparent 25%,transparent 35%,rgba(5,3,4,.92) 75%)}
   .lb{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px}
   .lb img{grid-column:1 / -1;grid-row:1}
@@ -229,10 +222,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </div>
   </div>
 
-  <nav class="ticks" id="ticks" aria-label="Sections">
-    <button data-go="0" aria-label="Profile"></button>
-  </nav>
-
   <main class="card" id="card" aria-live="polite">
     <!-- 0 PROFILE -->
     <section class="pane" data-pane="0" aria-labelledby="p0">
@@ -248,7 +237,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </section>
   </main>
 
-  <div class="bot-l mono faint">Scroll · ↑ ↓ to move</div>
   <div class="bot-r">
     <span class="mono"><span id="et">00:00</span> <span class="faint">Eorzea time</span></span>
   </div>
@@ -481,7 +469,7 @@ const Room=(function(){
 /* =====================================================================
    SECTIONS
    ===================================================================== */
-let sec=-1, lock=0;
+let sec=-1;
 const N=1, HASH=['profile'];
 const panes=$$('.pane');
 const GLYPHS='紅蓮妖狐月夜影炎魂狐火艶縛鎖紐鞭主従契約夢幻闇桜刃血蜜';
@@ -496,16 +484,12 @@ function scramble(el){
 function go(i,focus){
   i=(i+N)%N; if(i===sec)return; sec=i;
   panes.forEach(p=>p.classList.toggle('on',+p.dataset.pane===i));
-  $$('[data-go]').forEach(b=>{if(b.closest('#index')||b.closest('#ticks'))b.setAttribute('aria-current',+b.dataset.go===i);});
+  $$('[data-go]').forEach(b=>{if(b.closest('#index'))b.setAttribute('aria-current',+b.dataset.go===i);});
   const h=panes[i].querySelector('[data-scramble]'); if(h)scramble(h);
   if(focus){const f=panes[i].querySelector('button,a');f&&f.focus({preventScroll:true});}
   try{history.replaceState(null,'','#'+HASH[i]);}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go);}});
-addEventListener('wheel',e=>{
-  if(document.documentElement.classList.contains('age-locked')||$('#lb').classList.contains('open'))return;
-  const now=Date.now(); if(now<lock||Math.abs(e.deltaY)<8)return; lock=now+900; go(sec+(e.deltaY>0?1:-1));
-},{passive:true});
 /* links dropdown */
 (()=>{const dd=$('#dd'),b=$('#dd-btn');
   const set=o=>{dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o);};
@@ -517,15 +501,6 @@ addEventListener('wheel',e=>{
     if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();e.stopImmediatePropagation();const a=[...dd.querySelectorAll('a')],k=a.indexOf(document.activeElement);
       a[(k+(e.key==='ArrowDown'?1:-1)+a.length)%a.length].focus({preventScroll:true});}});
 })();
-let ty=null;
-addEventListener('touchstart',e=>{ty=e.touches[0].clientY;},{passive:true});
-addEventListener('touchend',e=>{if(ty==null)return;const dy=ty-e.changedTouches[0].clientY;ty=null;
-  if(e.target.closest('.card'))return; if(Math.abs(dy)>50)go(sec+(dy>0?1:-1));},{passive:true});
-addEventListener('keydown',e=>{
-  if(document.documentElement.classList.contains('age-locked')||$('#lb').classList.contains('open'))return;
-  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();go(sec+1);}
-  if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(sec-1);}
-});
 
 /* portraits: small carousel in the profile; a click opens the lightbox */
 const track=$('#car-track'), count=$('#car-count'); let car=0, shot=0;
