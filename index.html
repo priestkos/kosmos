@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>K'os Mos — The Crimson Kitsune</title>
+<title>K'os Mos — The Kitsune</title>
 <meta name="description" content="Character page for K'os Mos, a bard and mercenary in Final Fantasy XIV.">
 <link rel="canonical" href="https://www.kosmos14.date/">
 <meta name="theme-color" content="#050304">
-<meta property="og:title" content="K'os Mos — The Crimson Kitsune">
+<meta property="og:title" content="K'os Mos — The Kitsune">
 <meta property="og:description" content="Character page for K'os Mos, a bard and mercenary in Final Fantasy XIV.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.kosmos14.date/">
-<meta property="og:site_name" content="K'os Mos — The Crimson Kitsune">
+<meta property="og:site_name" content="K'os Mos — The Kitsune">
 <meta property="og:image" content="https://www.kosmos14.date/assets/images/og-image.png">
 <meta property="og:image:width" content="400">
 <meta property="og:image:height" content="400">
 <meta property="og:image:alt" content="Cartoon fox-eared character with orange and brown hair on a dark background">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="K'os Mos — The Crimson Kitsune">
+<meta name="twitter:title" content="K'os Mos — The Kitsune">
 <meta name="twitter:description" content="Character page for K'os Mos, a bard and mercenary in Final Fantasy XIV.">
 <meta name="twitter:image" content="https://www.kosmos14.date/assets/images/og-image.png">
 <meta name="twitter:image:alt" content="Cartoon fox-eared character with orange and brown hair on a dark background">
@@ -62,11 +62,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hud{position:fixed;inset:var(--inset);z-index:6;padding:var(--edge);display:grid;
   grid-template-columns:auto 1fr auto;grid-template-rows:auto 1fr auto;transition:opacity .9s .2s}
 .age-locked .hud{opacity:0;pointer-events:none}
-.top-l{display:flex;gap:clamp(40px,5.5vw,110px)}
-.brand b{display:block;font-size:13px;letter-spacing:.16em;font-weight:700}
-.brand span{display:block;font-size:13px;letter-spacing:.16em;margin-top:4px}
-.jp,.brand .jp{font-family:'Noto Serif JP',serif}
-.top-r{grid-column:3;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,48px)}
+.top-r{grid-column:3;grid-row:1;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,48px)}
 .dd{position:relative;z-index:6}
 .boxbtn{display:flex;align-items:center;gap:14px;min-width:230px;justify-content:space-between;border:2px solid var(--red);box-shadow:0 0 18px rgba(255,42,61,.25);background:rgba(5,3,4,.45);backdrop-filter:blur(4px);padding:15px 20px 14px;font-size:14px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
 .boxbtn:hover,.boxbtn:focus-visible,.boxbtn[aria-expanded="true"]{background:var(--red);color:var(--fg);border-color:var(--red);outline:none}
@@ -151,7 +147,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:900px){
   .hud{grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto}
   .top-r{grid-column:2}
-  .top-l{gap:28px}
   .card{grid-column:1 / -1;grid-row:3;justify-self:stretch;align-self:end;width:auto;margin:0 0 18px;max-height:62dvh;overflow:auto}
     .bot-r{grid-row:4;grid-column:1 / -1;justify-content:space-between}
   .title{font-size:clamp(48px,15vw,84px)}
@@ -161,7 +156,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .lb img{grid-column:1 / -1;grid-row:1}
   .lb .nav{grid-row:2;justify-self:center}
 }
-@media (max-width:420px){ .top-l .col:first-child{display:none} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
@@ -193,12 +187,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <!-- ============ HUD ============ -->
 <div class="hud" id="hud">
-  <div class="top-l">
-    <div class="col">
-      <div class="brand"><b>K'OS MOS</b><span class="dim jp">紅蓮の妖狐</span></div>
-    </div>
-  </div>
-
   <div class="top-r">
     <div class="dd" id="dd">
       <button type="button" class="boxbtn" id="dd-btn" aria-haspopup="true" aria-expanded="false" aria-controls="dd-menu">Links <span class="chev" aria-hidden="true">▾</span></button>
