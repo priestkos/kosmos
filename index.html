@@ -118,15 +118,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .emblem svg{position:absolute;inset:0;transform:rotate(-90deg)}
 .emblem circle{fill:none;stroke-width:1.5}
 .emblem .trk{stroke:var(--line)}
-.emblem .bar{stroke:var(--red);stroke-dasharray:251.3;stroke-dashoffset:251.3}
 .emblem span{font-size:34px;font-weight:700;color:var(--fg);opacity:.85}
 .g-mid h2{font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin-top:18px}
-.g-mid p{font-size:14px;color:var(--dim);max-width:34ch;line-height:1.45}
-.holdbtn{margin-top:10px;border:1px dashed var(--faint);padding:14px 22px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;position:relative;overflow:hidden;min-width:250px}
-.holdbtn i{position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:-1}
-.holdbtn{isolation:isolate}
-.holdbtn:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
-.pct{font-size:11px;letter-spacing:.2em;color:var(--dim);font-variant-numeric:tabular-nums}
+.enterbtn{margin-top:10px;border:1px solid var(--red);padding:14px 22px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;min-width:250px;box-shadow:0 0 18px rgba(255,42,61,.25);transition:background .2s,color .2s}
+.enterbtn:hover{background:var(--red);color:#fff}
+.enterbtn:focus-visible{outline:1px solid var(--fg);outline-offset:3px}
 .leave{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-top:8px;text-decoration:underline;text-underline-offset:4px}
 .leave:hover,.leave:focus-visible{color:var(--fg);outline:none}
 .g-corner{position:fixed;z-index:22;font-size:11px;letter-spacing:.2em;color:var(--faint);text-transform:uppercase}
@@ -167,20 +163,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="grain" aria-hidden="true"></div>
 <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-<!-- ============ GATE: hold to enter (age confirmation) ============ -->
-<div class="gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-copy">
+<!-- ============ GATE: click to enter (age confirmation) ============ -->
+<div class="gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
   <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <span class="g-corner tl">紅蓮の妖狐 · Adults only</span>
   <span class="g-corner br">K'os Mos</span>
   <div class="g-mid">
     <div class="emblem" aria-hidden="true">
-      <svg viewBox="0 0 84 84"><circle class="trk" cx="42" cy="42" r="40"/><circle class="bar" id="ring" cx="42" cy="42" r="40"/></svg>
+      <svg viewBox="0 0 84 84"><circle class="trk" cx="42" cy="42" r="40"/></svg>
       <span>狐</span>
     </div>
     <h2 id="age-gate-title">Confirm your age</h2>
-    <p id="age-gate-copy">This dossier is written for adults. Continue only if you are 18 or older.</p>
-    <button type="button" class="holdbtn" id="age-enter"><i id="fill"></i>Hold · I am 18 or older</button>
-    <span class="pct"><span id="pct">0</span>% · or hold Space</span>
+    <button type="button" class="enterbtn" id="age-enter">I am 18 or older</button>
     <button type="button" class="leave" id="age-leave">I am under 18</button>
   </div>
 </div>
@@ -500,30 +494,19 @@ function clock(){const em=Math.floor(Date.now()*3600/175/1000/60);const h=Math.f
 clock(); setInterval(clock,1000);
 
 /* =====================================================================
-   GATE — hold to enter (pointer, Space or Enter)
+   GATE — click to enter
    ===================================================================== */
-const root=document.documentElement, gate=$('#age-gate'), ring=$('#ring'), fill=$('#fill'), pct=$('#pct');
-const HOLD=1600; let held=0, holding=false, gl0=null, done=false;
+const root=document.documentElement, gate=$('#age-gate');
 function enter(){
-  done=true; try{localStorage.setItem('kosmos-age-ok','1');}catch(e){}
+  try{localStorage.setItem('kosmos-age-ok','1');}catch(e){}
   gate.classList.add('leaving'); root.classList.replace('age-locked','age-ok');
   Room.setExposure(1); setTimeout(()=>{gate.style.display='none';},950);
   show();
 }
-function tick(now){
-  if(done)return; const dt=gl0?now-gl0:0; gl0=now;
-  held=holding?Math.min(HOLD,held+dt):Math.max(0,held-dt*2.2);
-  const p=held/HOLD; ring.style.strokeDashoffset=(251.3*(1-p)).toFixed(1); fill.style.transform='scaleX('+p+')';
-  pct.textContent=Math.round(p*100); Room.setExposure(0.06+p*0.5);
-  if(p>=1)return enter(); requestAnimationFrame(tick);
-}
 if(root.classList.contains('age-locked')){
-  Room.setExposure(0.06); requestAnimationFrame(tick);
+  Room.setExposure(0.06);
   const btn=$('#age-enter');
-  btn.addEventListener('pointerdown',e=>{e.preventDefault();holding=true;btn.setPointerCapture&&btn.setPointerCapture(e.pointerId);});
-  ['pointerup','pointercancel','pointerleave'].forEach(t=>btn.addEventListener(t,()=>holding=false));
-  addEventListener('keydown',e=>{if(done)return;if(e.code==='Space'||e.key==='Enter'){if(e.target.id==='age-leave')return;e.preventDefault();holding=true;}});
-  addEventListener('keyup',e=>{if(e.code==='Space'||e.key==='Enter')holding=false;});
+  btn.addEventListener('click',enter,{once:true});
   $('#age-leave').addEventListener('click',()=>location.replace('https://www.google.com/'));
   btn.focus();
 }else{

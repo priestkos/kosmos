@@ -67,19 +67,27 @@ class SiteTest(unittest.TestCase):
         for gone in ('data-go', 'id="index"', "'#'+HASH", '>Profile<'):
             self.assertNotIn(gone, html)
 
-    def test_404_page_loads_game_from_external_script(self):
+    def test_gate_is_click_to_enter(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn("btn.addEventListener('click',enter", html)
+        for gone in ('HOLD', 'holdbtn', 'This dossier', 'Continue only', 'id="pct"'):
+            self.assertNotIn(gone, html)
+
+    def test_404_is_the_room_without_the_figure(self):
         html = (ROOT / '404.html').read_text(encoding='utf-8')
-        self.assertRegex(html, r'<script\s+src="/assets/404\.js"\s*>\s*</script>')
-        self.assertFalse(re.search(r'<script>(?!\s*src)', html), 'unexpected inline <script> block')
-        for m in re.finditer(r'<(?:script|link|img)\s[^>]*\b(?:src|href)="([^"]+)"', html, re.I):
-            ref = m.group(1)
-            if ref.startswith(('/', '#', 'mailto:', 'tel:')):
+        self.assertIn('<h1>404</h1>', html)
+        self.assertIn("You're looking in the wrong place for me~", html)
+        self.assertIn('noindex', html)
+        self.assertNotIn('kos-points', html)
+        self.assertFalse((ROOT / 'assets/404.js').exists())
+        # served at any depth, so every local ref must be root-absolute and exist
+        refs = re.findall(r"""(?:src|href)=["']([^"']+)|url\(([^)]+)\)|mkTex\('([^']+)'""", html)
+        for ref in [next(x for x in r if x) for r in refs]:
+            ref = ref.strip('"\'')
+            if ref.startswith(('data:', 'http')):
                 continue
-            if ref.startswith(('http://', 'https://', 'data:')):
-                continue
-            self.fail(f'404.html must not use relative asset refs (found {ref!r})')
-        game = (ROOT / 'assets/404.js').read_text(encoding='utf-8')
-        self.assertIn('requestAnimationFrame(frame)', game)
+            self.assertTrue(ref.startswith('/'), ref)
+            self.assertTrue((ROOT / ref.lstrip('/')).exists(), ref)
 
 
 if __name__ == '__main__':
