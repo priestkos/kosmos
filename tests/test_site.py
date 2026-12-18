@@ -27,25 +27,37 @@ def page():
 
 
 class SiteTest(unittest.TestCase):
-    def test_gallery_tiles_point_at_existing_images(self):
-        tags = page().tags
-        tiles = [a for _, a, t in tags if a is t]
-        self.assertGreater(len(tiles), 0)
-        for a in tiles:
-            self.assertRegex(a.get('data-img', ''), r'^assets/images/\d+\.jpg$')
-            self.assertTrue((ROOT / a['data-img']).is_file(), a['data-img'])
-        thumbs = [a['data-src'] for tag, a, t in tags if tag == 'img' and t and 'data-src' in a]
-        self.assertEqual(len(thumbs), len(tiles))
-        for src in thumbs:
-            self.assertRegex(src, r'^assets/images/thumbs/\d+\.webp$')
-            self.assertTrue((ROOT / src).is_file(), src)
+    def test_portraits_point_at_existing_images(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        m = re.search(r"const SHOTS=\[([\d,\s]+)\]", html)
+        self.assertTrue(m, 'SHOTS list missing')
+        shots = [int(n) for n in m.group(1).split(',') if n.strip()]
+        self.assertGreater(len(shots), 0)
+        self.assertIn("const IMG='assets/images/'", html)
+        for n in shots:
+            self.assertTrue((ROOT / f'assets/images/{n}.jpg').is_file(), n)
+            self.assertTrue((ROOT / f'assets/images/thumbs/{n}.webp').is_file(), n)
 
-    def test_every_data_shape_is_a_known_shape(self):
-        js = (ROOT / 'assets/main.js').read_text(encoding='utf-8')
-        keys = set(re.findall(r'^\s*(\w+): new Float32Array', js, re.M))
-        shapes = {a['data-shape'] for _, a, _ in page().tags if 'data-shape' in a}
-        self.assertTrue(shapes)
-        self.assertLessEqual(shapes, keys)
+    def test_scene_assets_exist(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        refs = set(re.findall(r"assets/[\w./-]+\.(?:webp|png|js|css)", html))
+        for need in ('assets/room2.webp', 'assets/depth.png', 'assets/kos-points.js', 'assets/fonts/fonts.css'):
+            self.assertIn(need, refs)
+        for ref in refs:
+            self.assertTrue((ROOT / ref).is_file(), ref)
+
+    def test_age_gate_contract(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertIn("localStorage.getItem('kosmos-age-ok')==='1'", html)
+        self.assertIn("localStorage.setItem('kosmos-age-ok','1')", html)
+        self.assertIn("location.replace('https://www.google.com/')", html)
+
+    def test_archived_v1_assets_resolve(self):
+        p = ROOT / 'redesign/v1-panels/index.html'
+        html = p.read_text(encoding='utf-8')
+        self.assertIn('noindex', html)
+        for ref in re.findall(r"\.\./\.\./assets/[\w./-]*", html):
+            self.assertTrue((p.parent / ref).resolve().exists(), ref)
 
     def test_404_page_loads_game_from_external_script(self):
         html = (ROOT / '404.html').read_text(encoding='utf-8')
@@ -60,16 +72,6 @@ class SiteTest(unittest.TestCase):
             self.fail(f'404.html must not use relative asset refs (found {ref!r})')
         game = (ROOT / 'assets/404.js').read_text(encoding='utf-8')
         self.assertIn('requestAnimationFrame(frame)', game)
-
-    def test_nav_targets_exist(self):
-        tags = page().tags
-        ids = {a['id'] for _, a, _ in tags if 'id' in a}
-        targets = [a['data-target'] for _, a, _ in tags if 'rail-dot' in (a.get('class') or '').split()]
-        targets += [a['href'][1:] for tag, a, _ in tags
-                    if tag == 'a' and (a.get('href') or '').startswith('#') and len(a['href']) > 1]
-        self.assertGreater(len(targets), 5)
-        for t in targets:
-            self.assertIn(t, ids)
 
 
 if __name__ == '__main__':
