@@ -93,7 +93,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @keyframes paneIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
 
 .jp-title{display:block;font-size:clamp(18px,1.7vw,30px);letter-spacing:.32em;margin-top:12px;color:var(--red);text-shadow:0 0 18px rgba(0,0,0,.8)}
-.title [data-k]{font-family:'Noto Serif JP',serif;letter-spacing:0}
+.title{white-space:nowrap;height:.86em}
+.title [data-k]{font-family:'Noto Serif JP',serif;letter-spacing:0;display:inline-block;text-align:center;overflow:visible}
 
 /* portraits carousel (inside the profile) */
 .carousel{margin-top:20px;display:flex;align-items:center;gap:8px;max-width:400px}
@@ -464,8 +465,11 @@ function scramble(el){
   // kanji resolve into English, left to right
   const final=el.dataset.text||(el.dataset.text=el.textContent); if(still)return; let f=0; const total=20;
   const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c;
+  // each kanji takes exactly the width of the letter it replaces, so the line never grows or wraps
+  el.innerHTML=final.split('').map(c=>'<span>'+esc(c)+'</span>').join('');
+  const w=[...el.children].map(s=>s.getBoundingClientRect().width);
   clearInterval(el._t); el._t=setInterval(()=>{f++;
-    el.innerHTML=final.split('').map((c,i)=>c===' '||c==="'"||i<f*final.length/total?esc(c):'<span data-k>'+GLYPHS[Math.random()*GLYPHS.length|0]+'</span>').join('');
+    el.innerHTML=final.split('').map((c,i)=>c===' '||c==="'"||i<f*final.length/total?esc(c):'<span data-k style="width:'+w[i]+'px">'+GLYPHS[Math.random()*GLYPHS.length|0]+'</span>').join('');
     if(f>=total){clearInterval(el._t);el.textContent=final;}},40);
 }
 function show(){
