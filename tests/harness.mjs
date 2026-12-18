@@ -1,4 +1,4 @@
-// Loads assets/main.js or assets/404.js in a vm with a permissive DOM stub.
+// Loads assets/404.js in a vm with a permissive DOM stub.
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
@@ -48,15 +48,6 @@ function env({ reduce = false, byId = {}, bySelector = {}, storage = {}, extra =
   };
   ctx.window = ctx;
   return { ctx, raf, timers, listeners, storage };
-}
-
-export function loadMain(opts = {}) {
-  const e = env(opts);
-  e.errors = [];
-  e.ctx.console = { ...console, error: (...a) => e.errors.push(a.join(" ")) };
-  e.ctx.module = { exports: {} };
-  vm.runInNewContext(read("assets/main.js"), e.ctx);
-  return { ...e, exports: e.ctx.module.exports };
 }
 
 export function load404(opts = {}) {

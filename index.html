@@ -67,6 +67,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .col .lbl{margin-bottom:12px}
 .brand b{display:block;font-size:13px;letter-spacing:.16em;font-weight:700}
 .brand span{display:block;font-size:13px;letter-spacing:.16em;margin-top:4px}
+.jp,.brand .jp{font-family:'Noto Serif JP',serif}
 .index{list-style:none;display:flex;flex-direction:column;gap:5px}
 .index button{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px;transition:color .25s}
 .index button::before{content:"";width:6px;height:6px;background:var(--red);transform:scale(0);transition:transform .3s}
@@ -74,7 +75,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .index button[aria-current="true"]{color:var(--fg)}
 .index button[aria-current="true"]::before{transform:scale(1)}
 .top-r{grid-column:3;display:flex;align-items:flex-start;gap:clamp(18px,2.4vw,48px)}
-.top-r .lbl{padding-top:9px}
 .boxbtn{border:1px dashed var(--faint);padding:9px 14px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s}
 .boxbtn:hover,.boxbtn:focus-visible{background:var(--fg);color:var(--bg);border-color:var(--fg);outline:none}
 
@@ -98,20 +98,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .pane.on{display:block;animation:paneIn .7s cubic-bezier(.2,.8,.2,1) both}
 @keyframes paneIn{from{opacity:0;transform:translateY(14px);filter:blur(6px)}}
 
-/* traits */
-.trait-tabs{display:flex;gap:4px;margin-top:20px;flex-wrap:wrap}
-.trait-tabs button{border:1px solid var(--faint);min-width:42px;padding:8px 10px 7px;font-size:11.5px;font-weight:700;letter-spacing:.14em;background:rgba(5,3,4,.35);transition:.25s}
-.trait-tabs button:hover,.trait-tabs button:focus-visible{border-color:var(--fg);outline:none}
-.trait-tabs button[aria-selected="true"]{background:var(--red);border-color:var(--red);color:#fff}
-.quote{margin-top:16px;font-size:clamp(16px,1.3vw,21px);line-height:1.45;max-width:38ch;text-shadow:0 1px 14px rgba(0,0,0,.95);min-height:6.6em}
-.quote.swap{animation:paneIn .5s cubic-bezier(.2,.8,.2,1) both}
+.jp-title{display:block;font-size:clamp(18px,1.7vw,30px);letter-spacing:.32em;margin-top:12px;color:var(--red);text-shadow:0 0 18px rgba(0,0,0,.8)}
+.title [data-k]{font-family:'Noto Serif JP',serif;letter-spacing:0}
 
-/* portraits */
-.thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:20px;max-width:440px}
-.thumbs button{aspect-ratio:1;overflow:hidden;position:relative;border:1px solid var(--line)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(.85) brightness(.8);transition:filter .35s,transform .5s}
-.thumbs button:hover img,.thumbs button:focus-visible img{filter:none;transform:scale(1.07)}
-.thumbs button:focus-visible{outline:1px solid var(--fg);outline-offset:2px}
+/* portraits carousel (inside the profile) */
+.carousel{margin-top:20px;display:flex;align-items:center;gap:8px;max-width:330px}
+.car-view{position:relative;flex:1;aspect-ratio:1;overflow:hidden;border:1px solid var(--line);background:rgba(5,3,4,.45)}
+.car-track{display:flex;height:100%;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+.car-track button{flex:0 0 100%;height:100%}
+.car-track img{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.92);transition:filter .3s}
+.car-track button:hover img,.car-track button:focus-visible img{filter:none}
+.car-track button:focus-visible{outline:1px solid var(--fg);outline-offset:-3px}
+.car-nav{width:34px;height:34px;flex:none;border:1px dashed var(--faint);font-size:14px;background:rgba(5,3,4,.35);transition:background .25s,color .25s}
+.car-nav:hover,.car-nav:focus-visible{background:var(--fg);color:var(--bg);outline:none}
+.car-count{position:absolute;right:8px;bottom:7px;font-size:10.5px;letter-spacing:.18em;font-variant-numeric:tabular-nums;background:rgba(5,3,4,.6);padding:3px 6px 2px}
 
 /* links */
 .linkgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:20px}
@@ -164,7 +164,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (max-width:900px){
   .hud{grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto auto}
   .top-r{grid-column:2}
-  .top-r .lbl{display:none}
   .top-l{gap:28px}
   .card{grid-column:1 / -1;grid-row:3;justify-self:stretch;align-self:end;width:auto;margin:0 0 18px;max-height:62dvh;overflow:auto}
   .ticks{display:none}
@@ -172,6 +171,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .bot-r{grid-row:4;grid-column:1 / -1;justify-content:space-between}
   .title{font-size:clamp(48px,15vw,84px)}
   .title.sm{font-size:clamp(34px,10vw,56px)}
+  .carousel{max-width:260px}
   .shade{background:linear-gradient(180deg,rgba(5,3,4,.55),transparent 25%,transparent 35%,rgba(5,3,4,.92) 75%)}
   .linkgrid{grid-template-columns:1fr}
   .linkgrid a{min-height:0;flex-direction:row-reverse;align-items:center}
@@ -179,7 +179,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .lb{grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;gap:10px}
   .lb img{grid-column:1 / -1;grid-row:1}
   .lb .nav{grid-row:2;justify-self:center}
-  .quote{min-height:0}
 }
 @media (max-width:420px){ .top-l .col:first-child{display:none} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
@@ -197,7 +196,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="gate" id="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title" aria-describedby="age-gate-copy">
   <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   <span class="g-corner tl">紅蓮の妖狐 · Adults only</span>
-  <span class="g-corner br">K'os Mos · FFXIV</span>
+  <span class="g-corner br">K'os Mos</span>
   <div class="g-mid">
     <div class="emblem" aria-hidden="true">
       <svg viewBox="0 0 84 84"><circle class="trk" cx="42" cy="42" r="40"/><circle class="bar" id="ring" cx="42" cy="42" r="40"/></svg>
@@ -215,28 +214,23 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <div class="hud" id="hud">
   <div class="top-l">
     <div class="col">
-      <div class="brand"><b>K'OS MOS</b><span class="dim">FFXIV</span></div>
+      <div class="brand"><b>K'OS MOS</b><span class="dim jp">紅蓮の妖狐</span></div>
     </div>
     <div class="col">
       <ul class="index" id="index">
         <li><button data-go="0">Profile</button></li>
-        <li><button data-go="1">Traits</button></li>
-        <li><button data-go="2">Portraits</button></li>
-        <li><button data-go="3">Links</button></li>
+        <li><button data-go="1">Links</button></li>
       </ul>
     </div>
   </div>
 
   <div class="top-r">
-    <span class="lbl dim">紅蓮の妖狐</span>
-    <button class="boxbtn" data-go="3">Links →</button>
+    <button class="boxbtn" data-go="1">Links →</button>
   </div>
 
   <nav class="ticks" id="ticks" aria-label="Sections">
     <button data-go="0" aria-label="Profile"></button>
-    <button data-go="1" aria-label="Traits"></button>
-    <button data-go="2" aria-label="Portraits"></button>
-    <button data-go="3" aria-label="Links"></button>
+    <button data-go="1" aria-label="Links"></button>
   </nav>
 
   <main class="card" id="card" aria-live="polite">
@@ -244,26 +238,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <section class="pane" data-pane="0" aria-labelledby="p0">
       <div class="tags"><span class="tag red">Balmung</span><span class="tag red">Tonberry</span></div>
       <h1 class="title" id="p0" data-scramble>K'os Mos</h1>
+      <span class="jp-title" lang="ja">紅蓮の妖狐</span>
       <p class="sub">Courtesan, Mercenary and Bard.</p>
-      <button class="go" data-go="1">→ Traits</button>
+      <div class="carousel" aria-roledescription="carousel" aria-label="Portraits">
+        <button type="button" class="car-nav" id="car-prev" aria-label="Previous portrait">←</button>
+        <div class="car-view"><div class="car-track" id="car-track"></div><span class="car-count" id="car-count" aria-live="polite"></span></div>
+        <button type="button" class="car-nav" id="car-next" aria-label="Next portrait">→</button>
+      </div>
+      <button class="go" data-go="1">→ Links</button>
     </section>
-    <!-- 1 TRAITS -->
+    <!-- 1 LINKS -->
     <section class="pane" data-pane="1" aria-labelledby="p1">
-      <div class="tags"><span class="tag">Traits</span><span class="tag red" id="trait-n">I</span></div>
-      <h2 class="title sm" id="p1">Kitsune's Sight</h2>
-      <p class="quote" id="trait-q"></p>
-      <div class="trait-tabs" id="trait-tabs" role="tablist" aria-label="Traits"></div>
-    </section>
-    <!-- 2 PORTRAITS -->
-    <section class="pane" data-pane="2" aria-labelledby="p2">
-      <div class="tags"><span class="tag">Archive</span></div>
-      <h2 class="title sm" id="p2" data-scramble>Portraits</h2>
-      <div class="thumbs" id="thumbs"></div>
-    </section>
-    <!-- 3 LINKS -->
-    <section class="pane" data-pane="3" aria-labelledby="p3">
-      <div class="tags"><span class="tag">Elsewhere</span></div>
-      <h2 class="title sm" id="p3" data-scramble>Links</h2>
+      <h2 class="title sm" id="p1" data-scramble>Links</h2>
       <div class="linkgrid">
         <a href="https://thesuccubusden.carrd.co/#kos" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>The Succubus Den</span></a>
         <a href="https://www.f-list.net/c/kos%20mos" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">↗</span><span>F-List</span></a>
@@ -274,7 +260,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <div class="bot-l mono faint">Scroll · ↑ ↓ to move</div>
   <div class="bot-r">
-    <span class="mono dim" id="xy">X 0.500 · Y 0.500</span>
     <span class="mono"><span id="et">00:00</span> <span class="faint">Eorzea time</span></span>
   </div>
 </div>
@@ -291,13 +276,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <script>
 const IMG='assets/images/';
 const SHOTS=[1,2,3,4,5,6,7,8,10,11,12];
-const TRAITS=[
-  {n:'I',  name:"Kitsune's Sight",      q:"Lie through your pretty teeth all you want; one hypnotic look and I can already see every filthy thought you’re clenching around."},
-  {n:'II', name:"Kitsune's Hoard",      q:"Pour your coin right across my bare thighs and watch how cold gil makes me slick and turns me on."},
-  {n:'III',name:"Kitsune's Touch",      q:"Velvet foxfire that leaves my chosen pets flushed, dripping, and aching—or brands a disobedient hide until all they can do is whimper in submission."},
-  {n:'IV', name:"Kitsune's Presence",   q:"I’ll hold you on the knife-edge of ruin for hours, breathing filth against your parted lips and slipping away the second your hips twitch to beg."},
-  {n:'V',  name:"Kitsune's Domination", q:"One quivering prey or a tangled knot of them on the sheets makes no difference; I mount, use, and break everyone in the room until the whole pack learns who owns them."},
-];
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
@@ -309,7 +287,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const Room=(function(){
   const cv=$('#room');
   const gl=cv.getContext('webgl',{antialias:true,alpha:false,premultipliedAlpha:false});
-  if(!gl){document.documentElement.classList.add('no-gl');return {setShot(){},setExposure(){},ok:false};}
+  if(!gl){document.documentElement.classList.add('no-gl');return {setExposure(){},ok:false};}
   const VTF=gl.getParameter(gl.MAX_VERTEX_TEXTURE_IMAGE_UNITS)>0;
 
   // projector the photo was "taken" with: vertical fov 52°, 16:9
@@ -507,28 +485,31 @@ const Room=(function(){
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
-  return {ok:true,setShot(){},setExposure(v){expGoal=v;}};
+  return {ok:true,setExposure(v){expGoal=v;}};
 })();
 
 /* =====================================================================
    SECTIONS
    ===================================================================== */
-let sec=-1, trait=0, lock=0;
+let sec=-1, lock=0;
+const N=2, HASH=['profile','links'];
 const panes=$$('.pane');
-const GLYPHS='妖狐紅蓮ABCDEFGHIJKLMNOPQRSTUVWXYZ#%&*+=<>/';
+const GLYPHS='紅蓮妖狐月夜影炎魂狐火艶縛鎖紐鞭主従契約夢幻闇桜刃血蜜';
 function scramble(el){
-  if(still)return; const final=el.dataset.text||(el.dataset.text=el.textContent); let f=0; const total=18;
+  // kanji resolve into English, left to right
+  const final=el.dataset.text||(el.dataset.text=el.textContent); if(still)return; let f=0; const total=20;
+  const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c;
   clearInterval(el._t); el._t=setInterval(()=>{f++;
-    el.textContent=final.split('').map((c,i)=>c===' '||c==="'"?c:(i<f*final.length/total?c:GLYPHS[Math.random()*GLYPHS.length|0])).join('');
-    if(f>=total){clearInterval(el._t);el.textContent=final;}},34);
+    el.innerHTML=final.split('').map((c,i)=>c===' '||c==="'"||i<f*final.length/total?esc(c):'<span data-k>'+GLYPHS[Math.random()*GLYPHS.length|0]+'</span>').join('');
+    if(f>=total){clearInterval(el._t);el.textContent=final;}},40);
 }
 function go(i,focus){
-  i=(i+4)%4; if(i===sec)return; sec=i;
+  i=(i+N)%N; if(i===sec)return; sec=i;
   panes.forEach(p=>p.classList.toggle('on',+p.dataset.pane===i));
   $$('[data-go]').forEach(b=>{if(b.closest('#index')||b.closest('#ticks'))b.setAttribute('aria-current',+b.dataset.go===i);});
   const h=panes[i].querySelector('[data-scramble]'); if(h)scramble(h);
   if(focus){const f=panes[i].querySelector('button,a');f&&f.focus({preventScroll:true});}
-  try{history.replaceState(null,'','#'+['profile','traits','portraits','links'][i]);}catch(e){}
+  try{history.replaceState(null,'','#'+HASH[i]);}catch(e){}
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){go(+b.dataset.go,b.classList.contains('go'));}});
 addEventListener('wheel',e=>{
@@ -545,36 +526,26 @@ addEventListener('keydown',e=>{
   if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();go(sec-1);}
 });
 
-/* traits: five tabs inside one pane (static strings from TRAITS) */
-const tabs=$('#trait-tabs');
-TRAITS.forEach((t,k)=>{const b=document.createElement('button');b.setAttribute('role','tab');b.textContent=t.n;b.setAttribute('aria-label',t.name);
-  b.addEventListener('click',()=>showTrait(k));tabs.appendChild(b);});
-tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();showTrait((trait+(e.key==='ArrowRight'?1:-1)+5)%5,true);}});
-function showTrait(k,focus,quiet){
-  trait=k;const t=TRAITS[k];
-  $('#trait-n').textContent=t.n; const h=$('#p1'); h.dataset.text=t.name; h.textContent=t.name; if(!quiet)scramble(h);
-  const q=$('#trait-q'); q.textContent='“'+t.q+'”'; if(!quiet){q.classList.remove('swap');void q.offsetWidth;q.classList.add('swap');}
-  [...tabs.children].forEach((b,j)=>{b.setAttribute('aria-selected',j===k);b.tabIndex=j===k?0:-1;});
-  if(focus)tabs.children[k].focus();
-}
-showTrait(0,false,true);
-
-/* portraits */
-const thumbs=$('#thumbs'); let shot=0;
-SHOTS.forEach((s,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Open portrait '+(k+1));
-  const im=new Image();im.src=IMG+'thumbs/'+s+'.webp';im.alt='';im.loading='lazy';b.appendChild(im);b.addEventListener('click',()=>openLB(k));thumbs.appendChild(b);});
+/* portraits: small carousel in the profile; a click opens the lightbox */
+const track=$('#car-track'), count=$('#car-count'); let car=0, shot=0;
+SHOTS.forEach((s,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Open portrait '+(k+1)+' of '+SHOTS.length);
+  const im=new Image();im.src=IMG+'thumbs/'+s+'.webp';im.alt='';im.loading=k?'lazy':'eager';b.appendChild(im);b.addEventListener('click',()=>openLB(k));track.appendChild(b);});
+function showCar(k){car=(k+SHOTS.length)%SHOTS.length;track.style.transform='translateX('+(-100*car)+'%)';
+  count.textContent=String(car+1).padStart(2,'0')+' / '+String(SHOTS.length).padStart(2,'0');
+  [...track.children].forEach((b,j)=>{b.tabIndex=j===car?0:-1;b.setAttribute('aria-hidden',j!==car);});}
+$('#car-prev').onclick=()=>showCar(car-1); $('#car-next').onclick=()=>showCar(car+1);
+showCar(0);
 const lb=$('#lb'), lbImg=$('#lb-img'); let lbFrom=null;
 function showLB(k){shot=(k+SHOTS.length)%SHOTS.length;lbImg.src=IMG+SHOTS[shot]+'.jpg';}
 function openLB(k){lbFrom=document.activeElement;showLB(k);lb.classList.add('open');$('#lb-x').focus();}
-function closeLB(){lb.classList.remove('open');lbFrom&&lbFrom.focus();}
+function closeLB(){lb.classList.remove('open');showCar(shot);lbFrom&&lbFrom.focus();}
 $('#lb-prev').onclick=()=>showLB(shot-1); $('#lb-next').onclick=()=>showLB(shot+1); $('#lb-x').onclick=closeLB;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
   if(e.key==='Escape')closeLB(); if(e.key==='ArrowRight')showLB(shot+1); if(e.key==='ArrowLeft')showLB(shot-1);});
 
-/* HUD readouts: pointer coords + Eorzea time (1 Eorzean hour = 175 real seconds) */
-const xy=$('#xy'), et=$('#et');
-addEventListener('pointermove',e=>{xy.textContent='X '+(e.clientX/innerWidth).toFixed(3)+' · Y '+(e.clientY/innerHeight).toFixed(3);});
+/* HUD: Eorzea time (1 Eorzean hour = 175 real seconds) */
+const et=$('#et');
 function clock(){const em=Math.floor(Date.now()*3600/175/1000/60);const h=Math.floor(em/60)%24,m=em%60;et.textContent=String(h).padStart(2,'0')+':'+String(m).padStart(2,'0');}
 clock(); setInterval(clock,1000);
 
@@ -587,7 +558,7 @@ function enter(){
   done=true; try{localStorage.setItem('kosmos-age-ok','1');}catch(e){}
   gate.classList.add('leaving'); root.classList.replace('age-locked','age-ok');
   Room.setExposure(1); setTimeout(()=>{gate.style.display='none';},950);
-  const start=({'#traits':1,'#portraits':2,'#links':3})[location.hash]||0; sec=-1; go(start);
+  const start=location.hash==='#links'?1:0; sec=-1; go(start);
 }
 function tick(now){
   if(done)return; const dt=gl0?now-gl0:0; gl0=now;
@@ -607,7 +578,7 @@ if(root.classList.contains('age-locked')){
   btn.focus();
 }else{
   Room.setExposure(1);
-  const start=({'#traits':1,'#portraits':2,'#links':3})[location.hash]||0; go(start);
+  const start=location.hash==='#links'?1:0; go(start);
 }
 </script>
 </body>

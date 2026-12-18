@@ -52,6 +52,13 @@ class SiteTest(unittest.TestCase):
         self.assertIn("localStorage.setItem('kosmos-age-ok','1')", html)
         self.assertIn("location.replace('https://www.google.com/')", html)
 
+    def test_cut_content_stays_cut(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        for gone in ('TRAITS', 'trait-tabs', 'id="xy"', 'FFXIV', '>Elsewhere<', '>Archive<', 'data-go="2"'):
+            self.assertNotIn(gone, html)
+        self.assertEqual(len(re.findall(r'class="pane"', html)), 2)
+        self.assertIn('id="car-track"', html)
+
     def test_archived_v1_assets_resolve(self):
         p = ROOT / 'redesign/v1-panels/index.html'
         html = p.read_text(encoding='utf-8')
