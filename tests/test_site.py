@@ -46,6 +46,16 @@ class SiteTest(unittest.TestCase):
         for ref in refs:
             self.assertTrue((ROOT / ref).is_file(), ref)
 
+    def test_favicon_is_the_kitsune_svg(self):
+        icons = [a for t, a, _ in page().tags if t == 'link' and a.get('rel') == 'icon']
+        self.assertEqual(len(icons), 1)
+        self.assertEqual(icons[0].get('href'), 'assets/favicon.svg')
+        self.assertEqual(icons[0].get('type'), 'image/svg+xml')
+        svg = (ROOT / 'assets/favicon.svg').read_text(encoding='utf-8')
+        self.assertIn('viewBox="0 0 32 32"', svg)
+        # the kanji is outlined so it renders without a CJK font installed
+        self.assertNotIn('<text', svg)
+
     def test_age_gate_contract(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
         self.assertIn("localStorage.getItem('kosmos-age-ok')==='1'", html)
