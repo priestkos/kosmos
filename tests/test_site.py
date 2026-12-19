@@ -5,6 +5,12 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+MAIN_JS = ROOT / 'assets/main.js'
+
+
+def site_js():
+    """Application logic lives in assets/main.js; index.html keeps a small head bootstrap."""
+    return (ROOT / 'index.html').read_text(encoding='utf-8'), MAIN_JS.read_text(encoding='utf-8')
 
 
 class Page(HTMLParser):
@@ -28,20 +34,26 @@ def page():
 
 class SiteTest(unittest.TestCase):
     def test_portraits_point_at_existing_images(self):
-        html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        m = re.search(r"const SHOTS=\[([\d,\s]+)\]", html)
+        _html, js = site_js()
+        m = re.search(r"const SHOTS=\[([\d,\s]+)\]", js)
         self.assertTrue(m, 'SHOTS list missing')
         shots = [int(n) for n in m.group(1).split(',') if n.strip()]
         self.assertGreater(len(shots), 0)
-        self.assertIn("const IMG='assets/images/'", html)
+        self.assertIn("const IMG='assets/images/'", js)
         for n in shots:
             self.assertTrue((ROOT / f'assets/images/{n}.jpg').is_file(), n)
             self.assertTrue((ROOT / f'assets/images/thumbs/{n}.webp').is_file(), n)
 
     def test_scene_assets_exist(self):
-        html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        refs = set(re.findall(r"assets/[\w./-]+\.(?:webp|png|js|css)", html))
-        for need in ('assets/room2.webp', 'assets/depth.png', 'assets/kos-points.js', 'assets/fonts/fonts.css'):
+        html, js = site_js()
+        refs = set(re.findall(r"assets/[\w./-]+\.(?:webp|png|js|css)", html + '\n' + js))
+        for need in (
+            'assets/room2.webp',
+            'assets/depth.png',
+            'assets/kos-points.js',
+            'assets/main.js',
+            'assets/fonts/fonts.css',
+        ):
             self.assertIn(need, refs)
         for ref in refs:
             self.assertTrue((ROOT / ref).is_file(), ref)
@@ -57,10 +69,10 @@ class SiteTest(unittest.TestCase):
         self.assertNotIn('<text', svg)
 
     def test_age_gate_contract(self):
-        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        html, js = site_js()
         self.assertIn("localStorage.getItem('kosmos-age-ok')==='1'", html)
-        self.assertIn("localStorage.setItem('kosmos-age-ok','1')", html)
-        self.assertIn("location.replace('https://www.google.com/')", html)
+        self.assertIn("localStorage.setItem('kosmos-age-ok','1')", js)
+        self.assertIn("location.replace('https://www.google.com/')", js)
 
     def test_cut_content_stays_cut(self):
         html = (ROOT / 'index.html').read_text(encoding='utf-8')
@@ -78,22 +90,35 @@ class SiteTest(unittest.TestCase):
             self.assertNotIn(gone, html)
 
     def test_gate_is_click_to_enter(self):
-        html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        self.assertIn("btn.addEventListener('click',enter", html)
+        html, js = site_js()
+        self.assertIn("btn.addEventListener('click',enter", js)
         for gone in ('HOLD', 'holdbtn', 'This dossier', 'Continue only', 'id="pct"'):
-            self.assertNotIn(gone, html)
+            self.assertNotIn(gone, html + js)
 
     def test_scramble_avoids_html_sinks(self):
-        html = (ROOT / 'index.html').read_text(encoding='utf-8')
-        m = re.search(r'function scramble\(el\)\{', html)
+        html, js = site_js()
+        m = re.search(r'function scramble\(el\)\{', js)
         self.assertIsNotNone(m, 'scramble() missing')
-        end = html.index('\n}', m.start())
-        body = html[m.start() : end + 1]
+        end = js.index('\n}', m.start())
+        body = js[m.start() : end + 1]
         for sink in ('innerHTML', 'outerHTML', 'insertAdjacentHTML'):
             self.assertNotIn(sink, body, sink)
         self.assertIn('replaceChildren', body)
         self.assertIn('createTextNode', body)
-        self.assertNotIn('innerHTML', html)
+        for part in (html, js):
+            self.assertNotIn('innerHTML', part)
+
+    def test_main_script_is_external(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertRegex(html, r'<script src="assets/kos-points\.js"></script>')
+        self.assertRegex(html, r'<script src="assets/main\.js"></script>')
+        kos_pos = html.index('assets/kos-points.js')
+        main_pos = html.index('assets/main.js')
+        self.assertLess(kos_pos, main_pos, 'kos-points.js must load before main.js')
+        self.assertTrue(MAIN_JS.is_file())
+        # large app bundle should not remain inline in the body
+        self.assertNotIn('const Room=(function()', html)
+        self.assertIn('const Room=(function()', MAIN_JS.read_text(encoding='utf-8'))
 
     def test_404_is_the_room_without_the_figure(self):
         html = (ROOT / '404.html').read_text(encoding='utf-8')
