@@ -452,12 +452,17 @@ const GLYPHS='紅蓮妖狐月夜影炎魂狐火艶縛鎖紐鞭主従契約夢幻
 function scramble(el){
   // kanji resolve into English, left to right
   const final=el.dataset.text||(el.dataset.text=el.textContent); if(still)return; let f=0; const total=20;
-  const esc=c=>c==='&'?'&amp;':c==='<'?'&lt;':c;
   // each kanji takes exactly the width of the letter it replaces, so the line never grows or wraps
-  el.innerHTML=final.split('').map(c=>'<span>'+esc(c)+'</span>').join('');
-  const w=[...el.children].map(s=>s.getBoundingClientRect().width);
+  const meas=final.split('').map(c=>{const s=document.createElement('span');s.textContent=c;return s;});
+  el.replaceChildren(...meas);
+  const w=meas.map(s=>s.getBoundingClientRect().width);
   clearInterval(el._t); el._t=setInterval(()=>{f++;
-    el.innerHTML=final.split('').map((c,i)=>c===' '||c==="'"||i<f*final.length/total?esc(c):'<span data-k style="width:'+w[i]+'px">'+GLYPHS[Math.random()*GLYPHS.length|0]+'</span>').join('');
+    const frag=document.createDocumentFragment();
+    final.split('').forEach((c,i)=>{
+      if(c===' '||c==="'"||i<f*final.length/total)frag.appendChild(document.createTextNode(c));
+      else{const s=document.createElement('span');s.setAttribute('data-k','');s.style.width=w[i]+'px';s.textContent=GLYPHS[Math.random()*GLYPHS.length|0];frag.appendChild(s);}
+    });
+    el.replaceChildren(frag);
     if(f>=total){clearInterval(el._t);el.textContent=final;}},40);
 }
 function show(){
