@@ -83,6 +83,18 @@ class SiteTest(unittest.TestCase):
         for gone in ('HOLD', 'holdbtn', 'This dossier', 'Continue only', 'id="pct"'):
             self.assertNotIn(gone, html)
 
+    def test_scramble_avoids_html_sinks(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        m = re.search(r'function scramble\(el\)\{', html)
+        self.assertIsNotNone(m, 'scramble() missing')
+        end = html.index('\n}', m.start())
+        body = html[m.start() : end + 1]
+        for sink in ('innerHTML', 'outerHTML', 'insertAdjacentHTML'):
+            self.assertNotIn(sink, body, sink)
+        self.assertIn('replaceChildren', body)
+        self.assertIn('createTextNode', body)
+        self.assertNotIn('innerHTML', html)
+
     def test_404_is_the_room_without_the_figure(self):
         html = (ROOT / '404.html').read_text(encoding='utf-8')
         self.assertIn('<h1>404</h1>', html)
