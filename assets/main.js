@@ -264,10 +264,10 @@ function showCar(k){car=(k+SHOTS.length)%SHOTS.length;track.style.transform='tra
   [...track.children].forEach((b,j)=>{b.tabIndex=j===car?0:-1;b.setAttribute('aria-hidden',j!==car);});}
 $('#car-prev').onclick=()=>showCar(car-1); $('#car-next').onclick=()=>showCar(car+1);
 showCar(0);
-const lb=$('#lb'), lbImg=$('#lb-img'); let lbFrom=null;
+const lb=$('#lb'), lbImg=$('#lb-img');
 function showLB(k){shot=(k+SHOTS.length)%SHOTS.length;lbImg.src=IMG+SHOTS[shot]+'.jpg';}
-function openLB(k){lbFrom=document.activeElement;showLB(k);lb.classList.add('open');$('#lb-x').focus();}
-function closeLB(){lb.classList.remove('open');showCar(shot);lbFrom&&lbFrom.focus();}
+function openLB(k){showLB(k);lb.classList.add('open');$('#lb-x').focus();}
+function closeLB(){lb.classList.remove('open');showCar(shot);track.children[car].focus({preventScroll:true});}
 $('#lb-prev').onclick=()=>showLB(shot-1); $('#lb-next').onclick=()=>showLB(shot+1); $('#lb-x').onclick=closeLB;
 lb.addEventListener('click',e=>{if(e.target===lb)closeLB();});
 addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;

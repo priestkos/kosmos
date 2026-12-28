@@ -40,6 +40,22 @@ function load(page, webgl = true) {
     fallback: () => document.documentElement.classList.contains('no-gl')};
 }
 
+for (const move of ['stay', 'next', 'prev']) {
+  test(`lightbox: restore visible portrait focus after ${move}`, () => {
+    const {get, document, keys} = load('index.html');
+    const thumbs = get('#car-track').children;
+    thumbs[0].focus();
+    thumbs[0].events.click();
+    assert.equal(document.activeElement, get('#lb-x'));
+    if (move !== 'stay') get('#lb-' + move).onclick();
+    if (move === 'prev') keys.forEach(fn => fn({key: 'Escape'}));
+    else get('#lb-x').onclick();
+    assert.equal(document.activeElement.attrs['aria-hidden'], 'false');
+    assert.equal(document.activeElement.tabIndex, 0);
+    assert.equal(document.activeElement, thumbs[move === 'prev' ? thumbs.length - 1 : Number(move === 'next')]);
+  });
+}
+
 for (const page of ['index.html', '404.html']) {
   test(`${page}: WebGL unavailable or both textures ready`, () => {
     assert.ok(load(page, false).fallback());
