@@ -145,7 +145,10 @@ const Room=(function(){
   let mx=0.5,my=0.5,smx=0.5,smy=0.5;
   addEventListener('pointermove',e=>{mx=e.clientX/innerWidth;my=e.clientY/innerHeight;});
 
-  const mkTex=(src,fmt,done)=>{const t=gl.createTexture();const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  let failed=false;
+  const mkTex=(src,fmt,done)=>{const t=gl.createTexture();const im=new Image();
+    im.onerror=()=>{failed=true;document.documentElement.classList.add('no-gl');};
+    im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
     gl.texImage2D(gl.TEXTURE_2D,0,fmt,fmt,gl.UNSIGNED_BYTE,im);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);done();};im.src=src;return t;};
@@ -158,6 +161,7 @@ const Room=(function(){
 
   let t0=performance.now(), last=t0;
   function frame(now){
+    if(failed)return;
     const dt=Math.min(.05,(now-last)/1000); last=now; const T=(now-t0)/1000;
     exp+=(expGoal-exp)*(1-Math.pow(0.02,dt));
     smx+=(mx-smx)*(1-Math.pow(0.006,dt)); smy+=(my-smy)*(1-Math.pow(0.006,dt));
