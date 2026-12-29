@@ -8,7 +8,17 @@ const vm = require('node:vm');
 function load(page, webgl = true) {
   const read = path => readFileSync(join(__dirname, '..', path), 'utf8');
   const html = read(page);
-  const script = page === '404.html' ? html.match(/<script>([\s\S]*?)<\/script>/)[1] : read('assets/main.js');
+  let script = read('assets/main.js');
+  if (page === '404.html') {
+    const open = '<script>';
+    const close = '</script>';
+    const start = html.indexOf(open);
+    assert.notEqual(start, -1, 'opening <script> tag not found');
+    const contentStart = start + open.length;
+    const end = html.indexOf(close, contentStart);
+    assert.notEqual(end, -1, 'closing </script> tag not found');
+    script = html.slice(contentStart, end);
+  }
   const frames = [], images = [], nodes = new Map(), keys = [];
   let draws = 0;
   const gl = new Proxy({getParameter: () => 4, drawElements: () => draws++}, {
